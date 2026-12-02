@@ -11,6 +11,11 @@
       margin-bottom: 2rem;
     }
 
+    /* Narrower cards, so the four tools share one row. */
+    .iati-card-gallery.tool-cards {
+      --min-card-width: 220px;
+    }
+
     /* Pins each card's buttons to the bottom, so they line up across a row of
        cards of different text lengths. */
     .card-actions {
@@ -73,114 +78,129 @@
   </div>
 
   <main class="iati-main">
+    <h1>Get IATI data in bulk</h1>
     <p>
-      The Bulk Data Service keeps a continuously updated copy of every dataset
-      registered with IATI. Changes to published data take between one and 24
-      hours to appear here.
+      Download every dataset registered with IATI, as tables or as XML. If you
+      need only part of the data, <a href="#part">search or query it</a> instead.
     </p>
 
-    <h2>Bulk download: XML</h2>
-    <div class="iati-card-gallery">
-      <div class="iati-card">
-        <p class="iati-card__title">IATI XML</p>
-        <p class="iati-card__subtitle">ZIP</p>
-        <p>Every dataset as an XML file, together with the three indexes below.</p>
-        <p>Last updated: <span id="zipLastUpdated">…</span></p>
-        <div class="card-actions">
-          <a class="iati-button" href="{{WEB_BASE_URL}}/iati-data.zip">Download ZIP</a>
-        </div>
-      </div>
-    </div>
-
-    <h2>Indexes</h2>
-    <div class="iati-card-gallery">
-      <div class="iati-card">
-        <p class="iati-card__title">Dataset index: minimal</p>
-        <p class="iati-card__subtitle">JSON</p>
-        <p>Each dataset's name, reporting org, licence, hash and download URLs.</p>
-        <p>Last updated: <span id="datasetsMinimalLastUpdated">…</span></p>
-        <div class="card-actions">
-          <a class="iati-button" href="{{WEB_BASE_URL}}/datasets-minimal">Download JSON</a>
-        </div>
-      </div>
-      <div class="iati-card">
-        <p class="iati-card__title">Dataset index: full</p>
-        <p class="iati-card__subtitle">JSON</p>
-        <p>Everything in the minimal index, plus the outcome of the latest download attempts.</p>
-        <p>Last updated: <span id="datasetsFullLastUpdated">…</span></p>
-        <div class="card-actions">
-          <a class="iati-button" href="{{WEB_BASE_URL}}/datasets-full">Download JSON</a>
-        </div>
-      </div>
-      <div class="iati-card">
-        <p class="iati-card__title">Reporting orgs index</p>
-        <p class="iati-card__subtitle">JSON</p>
-        <p>Each reporting org with a dataset: its name, identifier, type and website.</p>
-        <p>Last updated: <span id="reportingOrgsLastUpdated">…</span></p>
-        <div class="card-actions">
-          <a class="iati-button" href="{{WEB_BASE_URL}}/reporting-orgs">Download JSON</a>
-        </div>
-      </div>
-    </div>
-
-    <h2>Bulk download: tabular</h2>
+    <h2>All the data as tables</h2>
     <p>
+      For analysis in a database, a notebook or other data tools.
       <a href="https://tables.iatistandard.org/">IATI Tables</a> converts IATI
       data from XML into relational tables once a day.
     </p>
     <div class="iati-card-gallery">
       <div class="iati-card">
         <p class="iati-card__title">CSV</p>
-        <p class="iati-card__subtitle">ZIP</p>
+        <p class="iati-card__subtitle">Last updated: <span id="tablesCsvLastUpdated">…</span></p>
         <p>One CSV file for each table.</p>
-        <p>Last updated: <span id="tablesCsvLastUpdated">…</span></p>
         <div class="card-actions">
-          <a class="iati-button" id="tablesCsvLink" href="https://data.tables.iatistandard.org/iati_csv.zip">Download ZIP</a>
+          <a class="iati-button" id="tablesCsvLink" href="https://data.tables.iatistandard.org/iati_csv.zip">Download ZIP (2.9 GB)</a>
         </div>
       </div>
       <div class="iati-card">
         <p class="iati-card__title">SQLite</p>
-        <p class="iati-card__subtitle">ZIP</p>
+        <p class="iati-card__subtitle">Last updated: <span id="tablesSqliteLastUpdated">…</span></p>
         <p>A single database file holding every table.</p>
-        <p>Last updated: <span id="tablesSqliteLastUpdated">…</span></p>
         <div class="card-actions">
-          <a class="iati-button" id="tablesSqliteLink" href="https://data.tables.iatistandard.org/iati.sqlite.zip">Download ZIP</a>
+          <a class="iati-button" id="tablesSqliteLink" href="https://data.tables.iatistandard.org/iati.sqlite.zip">Download ZIP (4.1 GB)</a>
         </div>
       </div>
       <div class="iati-card">
         <p class="iati-card__title">PostgreSQL</p>
-        <p class="iati-card__subtitle">pg_dump</p>
-        <p>A database dump to load with psql or pg_restore.</p>
-        <p>Last updated: <span id="tablesPostgresLastUpdated">…</span></p>
+        <p class="iati-card__subtitle">Last updated: <span id="tablesPostgresLastUpdated">…</span></p>
+        <p>A dump of every table, as an SQL script for psql or an archive for pg_restore.</p>
         <div class="card-actions">
-          <a class="iati-button" id="tablesPostgresGzipLink" href="https://data.tables.iatistandard.org/iati.dump.gz">SQL script (gzip)</a>
-          <a class="iati-button" href="https://data.tables.iatistandard.org/iati.custom.pg_dump">pg_restore archive</a>
+          <a class="iati-button" id="tablesPostgresGzipLink" href="https://data.tables.iatistandard.org/iati.dump.gz">SQL script (7 GB)</a>
+          <a class="iati-button" href="https://data.tables.iatistandard.org/iati.custom.pg_dump">Archive (7 GB)</a>
         </div>
       </div>
     </div>
 
-    <h2>Query the data</h2>
+    <h2>All the data as XML</h2>
+    <p>
+      For working with the data as it was published. The Bulk Data Service
+      keeps a continuously updated copy of every dataset. Changes to published
+      data take between 1 and 24 hours to appear.
+    </p>
     <div class="iati-card-gallery">
       <div class="iati-card">
-        <p class="iati-card__title">Search and query tools</p>
-        <p>If you need only part of the data, use one of these services to search, query or explore it.</p>
-        <ul>
-          <li><a href="https://datastore.iatistandard.org/">Datastore Search</a>: search activities, transactions and budgets.</li>
-          <li><a href="https://developer.iatistandard.org/api-details#api=datastore">Datastore API</a>: query the Datastore from your own code, with an API key.</li>
-          <li><a href="https://datasette.tables.iatistandard.org/">IATI Tables Datasette</a>: run SQL against the tables above, in your browser.</li>
-          <li><a href="https://d-portal.iatistandard.org/">d-portal</a>: explore activities in detail, with summaries by recipient country or reporting organisation.</li>
-          <li><a href="https://countrydata.iatistandard.org/">Country Development Finance Data</a>: build a spreadsheet of projects and spend by country, sector or organisation.</li>
-        </ul>
+        <p class="iati-card__title">Everything in one ZIP</p>
+        <p class="iati-card__subtitle">Last updated: <span id="zipLastUpdated">…</span></p>
+        <p>Every dataset as an XML file, together with the indexes.</p>
+        <div class="card-actions">
+          <a class="iati-button" href="{{WEB_BASE_URL}}/iati-data.zip">Download ZIP (813 MB)</a>
+        </div>
+      </div>
+      <div class="iati-card">
+        <p class="iati-card__title">Indexes</p>
+        <p class="iati-card__subtitle">Last updated: <span id="indexesLastUpdated">…</span></p>
+        <p>
+          For fetching single datasets, or keeping your own copy in sync. The
+          dataset index gives each dataset's name, reporting organisation,
+          licence, hash and download URLs. The full version adds the result of
+          the service's latest attempt to fetch it.
+        </p>
+        <div class="card-actions">
+          <a class="iati-button" href="{{WEB_BASE_URL}}/datasets-minimal">Datasets, minimal (15 MB)</a>
+          <a class="iati-button" href="{{WEB_BASE_URL}}/datasets-full">Datasets, full (34 MB)</a>
+          <a class="iati-button" href="{{WEB_BASE_URL}}/reporting-orgs">Reporting organisations (2 MB)</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="part">Part of the data</h2>
+    <p>To look something up or answer a question, without downloading everything.</p>
+    <div class="iati-card-gallery tool-cards">
+      <div class="iati-card">
+        <p class="iati-card__title">Datastore Search</p>
+        <p>
+          Search activities, transactions and budgets. To query them from your
+          own code, use the
+          <a href="https://developer.iatistandard.org/api-details#api=datastore">Datastore API</a>,
+          which needs an API key.
+        </p>
+        <div class="card-actions">
+          <a class="iati-button" href="https://datastore.iatistandard.org/">Open Datastore Search</a>
+        </div>
+      </div>
+      <div class="iati-card">
+        <p class="iati-card__title">IATI Tables Datasette</p>
+        <p>Run SQL against the tables in your browser.</p>
+        <div class="card-actions">
+          <a class="iati-button" href="https://datasette-tables.iatistandard.org/">Open Datasette</a>
+        </div>
+      </div>
+      <div class="iati-card">
+        <p class="iati-card__title">d-portal</p>
+        <p>Explore activities in detail, with summaries by recipient country or reporting organisation.</p>
+        <div class="card-actions">
+          <a class="iati-button" href="https://d-portal.iatistandard.org/">Open d-portal</a>
+        </div>
+      </div>
+      <div class="iati-card">
+        <p class="iati-card__title">Country Development Finance Data (CDFD)</p>
+        <p>Build a spreadsheet of projects and spend by country, sector or organisation.</p>
+        <div class="card-actions">
+          <a class="iati-button" href="https://countrydata.iatistandard.org/">Open CDFD</a>
+        </div>
       </div>
     </div>
 
     <script>
       (function () {
+        // Shows a date as, for example, "2 Dec 2026, 08:51 UTC".
+        var formatDate = function (date) {
+          return date.toLocaleString('en-GB', {
+            day: 'numeric', month: 'short', year: 'numeric',
+            hour: '2-digit', minute: '2-digit', timeZone: 'UTC'
+          }) + ' UTC';
+        };
+        // The three indexes are built together and share one timestamp.
         var timestamps = [
-          { elementId: 'datasetsMinimalLastUpdated', metaKey: 'datasets_minimal' },
-          { elementId: 'datasetsFullLastUpdated', metaKey: 'datasets_full' },
-          { elementId: 'reportingOrgsLastUpdated', metaKey: 'reporting_orgs' },
-          { elementId: 'zipLastUpdated', metaKey: 'zip' }
+          { elementId: 'zipLastUpdated', metaKey: 'zip' },
+          { elementId: 'indexesLastUpdated', metaKey: 'datasets_minimal' }
         ];
         var setText = function (el, text) {
           if (el) { el.textContent = text; }
@@ -193,7 +213,9 @@
           .then(function (data) {
             timestamps.forEach(function (t) {
               var entry = data.meta && data.meta[t.metaKey];
-              setText(document.getElementById(t.elementId), (entry && entry.index_created) || 'Unknown');
+              // index_created has a space where ISO 8601 has a "T".
+              var created = entry && entry.index_created && new Date(entry.index_created.replace(' ', 'T'));
+              setText(document.getElementById(t.elementId), created ? formatDate(created) : 'Unknown');
             });
           })
           .catch(function (err) {
@@ -214,9 +236,7 @@
           fetch(url, { method: 'HEAD' })
             .then(function (r) {
               if (!r.ok) { throw new Error(r.status + ' ' + r.statusText); }
-              // Rewritten to match the timestamp format of /indices-meta.
-              var modified = new Date(r.headers.get('Last-Modified')).toISOString();
-              setText(el, modified.replace('T', ' ').replace('.000Z', '+00:00'));
+              setText(el, formatDate(new Date(r.headers.get('Last-Modified'))));
             })
             .catch(function (err) {
               setText(el, 'Unavailable');
