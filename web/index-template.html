@@ -6,14 +6,18 @@
   <title>IATI Bulk Data Service</title>
   <link href="https://cdn.jsdelivr.net/npm/iati-design-system@4.9.0/dist/css/iati.min.css" rel="stylesheet" />
   <style>
-    /* Unstyled layout table, used only to align the "Last updated" column.
-       The class also exempts it from the design system's table:not([class]) rules. */
-    .links-table td {
-      padding: 0 2rem 0.5rem 0;
-      /* The design system gives <a> a line-height of 2, which the plain text in
-         the second column doesn't get; align on the text baseline, not the box. */
-      vertical-align: baseline;
-      line-height: 2;
+    /* Separates each row of cards from the heading of the next row. */
+    .iati-card-gallery {
+      margin-bottom: 2rem;
+    }
+
+    /* Pins each card's buttons to the bottom, so they line up across a row of
+       cards of different text lengths. */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
     }
   </style>
 </head>
@@ -70,50 +74,116 @@
 
   <main class="iati-main">
     <p>
-      The Bulk Data Service runs on a continuous basis to maintain a copy of
-      every dataset registered with IATI. Changes to published data can be
-      reflected in as little as an hour, but may take up to 24 hours depending on
-      the reporting organisation's technical configuration.
-    </p>
-    <p>
-      You can download IATI data from this service, in the packages below. The
-      first three packages contain indices of the data, and the last package is a
-      ZIP file containing all the data files.
+      The Bulk Data Service keeps a continuously updated copy of every dataset
+      registered with IATI. Changes to published data take between one and 24
+      hours to appear here.
     </p>
 
-    <h2>Links</h2>
-    <table class="links-table">
-      <tbody>
-        <tr>
-          <td><a href="{{WEB_BASE_URL}}/datasets-minimal">IATI Dataset Index - Minimal (JSON)</a></td>
-          <td id="datasetsMinimalLastUpdated"></td>
-        </tr>
-        <tr>
-          <td><a href="{{WEB_BASE_URL}}/datasets-full">IATI Dataset Index - Full (JSON)</a></td>
-          <td id="datasetsFullLastUpdated"></td>
-        </tr>
-        <tr>
-          <td><a href="{{WEB_BASE_URL}}/reporting-orgs">IATI Reporting Orgs Index (JSON)</a></td>
-          <td id="reportingOrgsLastUpdated"></td>
-        </tr>
-        <tr>
-          <td><a href="{{WEB_BASE_URL}}/iati-data.zip">IATI Bulk Data Download ZIP</a></td>
-          <td id="zipLastUpdated"></td>
-        </tr>
-      </tbody>
-    </table>
+    <h2>Bulk download: XML</h2>
+    <div class="iati-card-gallery">
+      <div class="iati-card">
+        <p class="iati-card__title">IATI XML</p>
+        <p class="iati-card__subtitle">ZIP</p>
+        <p>Every dataset as an XML file, together with the three indexes below.</p>
+        <p>Last updated: <span id="zipLastUpdated">…</span></p>
+        <div class="card-actions">
+          <a class="iati-button" href="{{WEB_BASE_URL}}/iati-data.zip">Download ZIP</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Indexes</h2>
+    <div class="iati-card-gallery">
+      <div class="iati-card">
+        <p class="iati-card__title">Dataset index: minimal</p>
+        <p class="iati-card__subtitle">JSON</p>
+        <p>Each dataset's name, reporting org, licence, hash and download URLs.</p>
+        <p>Last updated: <span id="datasetsMinimalLastUpdated">…</span></p>
+        <div class="card-actions">
+          <a class="iati-button" href="{{WEB_BASE_URL}}/datasets-minimal">Download JSON</a>
+        </div>
+      </div>
+      <div class="iati-card">
+        <p class="iati-card__title">Dataset index: full</p>
+        <p class="iati-card__subtitle">JSON</p>
+        <p>Everything in the minimal index, plus the outcome of the latest download attempts.</p>
+        <p>Last updated: <span id="datasetsFullLastUpdated">…</span></p>
+        <div class="card-actions">
+          <a class="iati-button" href="{{WEB_BASE_URL}}/datasets-full">Download JSON</a>
+        </div>
+      </div>
+      <div class="iati-card">
+        <p class="iati-card__title">Reporting orgs index</p>
+        <p class="iati-card__subtitle">JSON</p>
+        <p>Each reporting org with a dataset: its name, identifier, type and website.</p>
+        <p>Last updated: <span id="reportingOrgsLastUpdated">…</span></p>
+        <div class="card-actions">
+          <a class="iati-button" href="{{WEB_BASE_URL}}/reporting-orgs">Download JSON</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Bulk download: tabular</h2>
+    <p>
+      <a href="https://tables.iatistandard.org/">IATI Tables</a> converts IATI
+      data from XML into relational tables once a day.
+    </p>
+    <div class="iati-card-gallery">
+      <div class="iati-card">
+        <p class="iati-card__title">CSV</p>
+        <p class="iati-card__subtitle">ZIP</p>
+        <p>One CSV file for each table.</p>
+        <p>Last updated: <span id="tablesCsvLastUpdated">…</span></p>
+        <div class="card-actions">
+          <a class="iati-button" id="tablesCsvLink" href="https://data.tables.iatistandard.org/iati_csv.zip">Download ZIP</a>
+        </div>
+      </div>
+      <div class="iati-card">
+        <p class="iati-card__title">SQLite</p>
+        <p class="iati-card__subtitle">ZIP</p>
+        <p>A single database file holding every table.</p>
+        <p>Last updated: <span id="tablesSqliteLastUpdated">…</span></p>
+        <div class="card-actions">
+          <a class="iati-button" id="tablesSqliteLink" href="https://data.tables.iatistandard.org/iati.sqlite.zip">Download ZIP</a>
+        </div>
+      </div>
+      <div class="iati-card">
+        <p class="iati-card__title">PostgreSQL</p>
+        <p class="iati-card__subtitle">pg_dump</p>
+        <p>A database dump to load with psql or pg_restore.</p>
+        <p>Last updated: <span id="tablesPostgresLastUpdated">…</span></p>
+        <div class="card-actions">
+          <a class="iati-button" id="tablesPostgresGzipLink" href="https://data.tables.iatistandard.org/iati.dump.gz">SQL script (gzip)</a>
+          <a class="iati-button" href="https://data.tables.iatistandard.org/iati.custom.pg_dump">pg_restore archive</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Query the data</h2>
+    <div class="iati-card-gallery">
+      <div class="iati-card">
+        <p class="iati-card__title">Search and query tools</p>
+        <p>If you need only part of the data, use one of these services to search, query or explore it.</p>
+        <ul>
+          <li><a href="https://datastore.iatistandard.org/">Datastore Search</a>: search activities, transactions and budgets.</li>
+          <li><a href="https://developer.iatistandard.org/api-details#api=datastore">Datastore API</a>: query the Datastore from your own code, with an API key.</li>
+          <li><a href="https://datasette.tables.iatistandard.org/">IATI Tables Datasette</a>: run SQL against the tables above, in your browser.</li>
+          <li><a href="https://d-portal.iatistandard.org/">d-portal</a>: explore activities in detail, with summaries by recipient country or reporting organisation.</li>
+          <li><a href="https://countrydata.iatistandard.org/">Country Development Finance Data</a>: build a spreadsheet of projects and spend by country, sector or organisation.</li>
+        </ul>
+      </div>
+    </div>
 
     <script>
       (function () {
-        var cells = [
+        var timestamps = [
           { elementId: 'datasetsMinimalLastUpdated', metaKey: 'datasets_minimal' },
           { elementId: 'datasetsFullLastUpdated', metaKey: 'datasets_full' },
           { elementId: 'reportingOrgsLastUpdated', metaKey: 'reporting_orgs' },
           { elementId: 'zipLastUpdated', metaKey: 'zip' }
         ];
-        var label = 'Last updated: ';
         var setText = function (el, text) {
-          if (el) { el.textContent = label + text; }
+          if (el) { el.textContent = text; }
         };
         fetch('/indices-meta')
           .then(function (r) {
@@ -121,17 +191,38 @@
             return r.json();
           })
           .then(function (data) {
-            cells.forEach(function (c) {
-              var entry = data.meta && data.meta[c.metaKey];
-              setText(document.getElementById(c.elementId), (entry && entry.index_created) || 'Unknown');
+            timestamps.forEach(function (t) {
+              var entry = data.meta && data.meta[t.metaKey];
+              setText(document.getElementById(t.elementId), (entry && entry.index_created) || 'Unknown');
             });
           })
           .catch(function (err) {
-            cells.forEach(function (c) {
-              setText(document.getElementById(c.elementId), 'Unavailable');
+            timestamps.forEach(function (t) {
+              setText(document.getElementById(t.elementId), 'Unavailable');
             });
             console.warn('Could not fetch /indices-meta: ' + err.message);
           });
+
+        var tablesFiles = [
+          { elementId: 'tablesCsvLastUpdated', linkId: 'tablesCsvLink' },
+          { elementId: 'tablesSqliteLastUpdated', linkId: 'tablesSqliteLink' },
+          { elementId: 'tablesPostgresLastUpdated', linkId: 'tablesPostgresGzipLink' }
+        ];
+        tablesFiles.forEach(function (f) {
+          var el = document.getElementById(f.elementId);
+          var url = document.getElementById(f.linkId).href;
+          fetch(url, { method: 'HEAD' })
+            .then(function (r) {
+              if (!r.ok) { throw new Error(r.status + ' ' + r.statusText); }
+              // Rewritten to match the timestamp format of /indices-meta.
+              var modified = new Date(r.headers.get('Last-Modified')).toISOString();
+              setText(el, modified.replace('T', ' ').replace('.000Z', '+00:00'));
+            })
+            .catch(function (err) {
+              setText(el, 'Unavailable');
+              console.warn('Could not fetch ' + url + ': ' + err.message);
+            });
+        });
       })();
     </script>
   </main>
